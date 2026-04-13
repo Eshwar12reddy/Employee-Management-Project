@@ -1,0 +1,328 @@
+import pymysql
+conn=pymysql.connect(
+    host='localhost',
+    port=3306,
+    user='root',
+    password='Mani@12042003',
+    database='python'
+)
+cur=conn.cursor()
+
+def view_Manager():
+    cur.execute("select*from Manager")
+    for i in cur:
+        print(i)
+    print("sucessfully seen Manager")
+    conn.commit()
+
+def add_Manager():
+    sno=input("Enter the Sno:")
+    name=input("Enter the manager name:")
+    email=input("Enter manager Email:")
+    password=input("Enter the Manager password:")
+    phone = input("Enter intern's phone number (10 digits): ")
+    m="insert into manager(sno,name,email,password,phone)values(%s,%s,%s,%s,%s)"
+    cur.execute(m,(sno,name,email,password,phone))
+    conn.commit()
+    print("Sucessfully added Manager!")
+
+def updatemanager():
+    col_name=input("Enter your column : ")
+    sno=int(input(" Enter sno of Manager : "))
+    new_data=input("Enter your data : ")
+    a='%s'
+    q=f"update Manager set {col_name}={a} where sno={a}"
+    cur.execute(q,(new_data,sno))
+    conn.commit()
+    print("successfully updated Manager")
+
+
+def delete_Manager():
+    name = input("Enter the manager name to delete: ")
+    cur.execute("delete FROM Manager WHERE name=%s", (name,))
+    print("Successfully deleted manager!")
+    conn.commit()
+
+def view_Employees():
+    cur.execute("select*from Employees")
+    for i in cur:
+        print(i)
+    print("sucessfully seen Employees")
+    conn.commit
+   
+def add_Employees():
+    srno=input("Enter the Srno:")
+    name=input("Enter the Employees name:")
+    email=input("Enter Employees Email:")
+    password=input("Enter the Employees password:")
+    phone = input("Enter Employees phone number (10 digits): ")
+    n="insert into Employees(srno,name,email,password,phone)values(%s,%s,%s,%s,%s)"
+    cur.execute(n,(srno,name,email,password,phone))
+    conn.commit()
+    print("Sucessfully added Employees!")
+
+def updateEmployees():
+    col_name=input("Enter your column : ")
+    srno=int(input(" Enter srno of Employees : "))
+    new_data=input("Enter your data : ")
+    a='%s'
+    q=f"update Employees set {col_name}={a} where srno={a}"
+    cur.execute(q,(new_data,srno))
+    conn.commit()
+    print("successfully updated Employees")
+
+
+def delete_Employees():
+    name = input("Enter the Employees name to delete: ")
+    cur.execute("Delete FROM Employees WHERE name=%s", (name,))
+    print("Successfully deleted Employees!")
+    conn.commit()
+
+def view_internn():
+    cur.execute("select*from internn")
+    for i in cur:
+     print(i)
+    print("sucessfully seen internn")
+    conn.commit()
+
+def add_internn():
+    id = input("Enter intern ID: ")
+    fullname = input("Enter intern's name: ")
+    email = input("Enter intern's email: ")
+    password = input("Enter intern's password: ")
+    dob = input("Enter intern's DOB [YYYY-MM-DD]: ")
+    address = input("Enter intern's address: ")
+    phone = input("Enter intern's phone number (10 digits): ")
+    q = "INSERT INTO internn(id, fullname, email, password, dob, address, phone) VALUES (%s,%s,%s,%s,%s,%s,%s)"
+    cur.execute(q,(id, fullname, email, password, dob, address, phone))
+    conn.commit()
+    print("Successfully added a student!")
+
+
+def updateinternn():
+    email=input("Enter internn email:")
+    fullname=input("Enter your fullname:")
+    cur.execute("update internn set fullname=%s where email=%s",(fullname,email))
+    print("sucessfully updated internn")
+    conn.commit()
+
+
+def delete_internn():
+    password = input("Enter intern's password to delete : ")
+    cur.execute("Delete FROM internn WHERE password=%s", (password,))
+    print("Successfully deleted internn!")
+
+    conn.commit()
+
+
+def view_Manager1(email):
+    q='select * from manager where email=%s'
+    cur.execute(q,(email))
+    for i in cur:
+        # print(i)
+        print("sno :",  i[0])
+        print("name :",  i[1])
+        print("email :",  i[2])
+        print("password :",  i[3])
+        print("phone :",  i[4])
+    conn.commit()
+
+def view_Employees1(email):
+    q='select * from Employees where email=%s'
+    cur.execute(q,(email))
+    for i in cur:
+        # print(i)
+        print("sno :",  i[0])
+        print("name :",  i[1])
+        print("email :",  i[2])
+        print("password :",  i[3])
+        print("phone :",  i[4])
+    conn.commit()
+
+def view_internn1(email):
+    q='select * from internn where email=%s'
+    cur.execute(q,(email))
+    for i in cur:
+        # print(i)
+        print("id :",  i[0])
+        print("fullname :",  i[1])
+        print("email :",  i[2])
+        print("dob:",i[3])
+        print("address:",i[4])
+        print("password :",  i[5])
+        print("phone :",  i[6])
+    conn.commit()
+
+def logout():
+    print("logout sucessfully")
+
+
+while True:
+    print("============================================")
+    print("      Employee Management System    ")
+    print("============================================")
+    print("1.Admin\n2.Manager\n3.Employees\n4.Intern")
+    try:
+        op=int(input("choose who are you : "))
+        if op==1:
+            print("============================================")
+            print("         WELCOME TO ADMIN PORTAL      ")
+            print("============================================")
+            email=input("Enter Admin emailid   :")
+            password=input("Enter Admin password : ")
+            cur.execute("select * from admin")
+            for i in cur:
+                # print(i[2],i[3])
+                if email==i[2] and password==i[3]:
+                    print("===========Login successful===========")
+                    print("1. View Manager\n"
+                          "2. Add Manager\n"
+                          "3. Update Manager\n"
+                          "4. Delete Manager\n"
+                          "5. View Employees\n"
+                          "6. Add Employees\n"
+                          "7. Update Employees\n"
+                          "8. Delete Employees\n"
+                          "9.  View Interns\n"
+                          "10. Add Interns\n"
+                          "11. Update Interns\n"
+                          "12. Delete Interns\n"
+                          "13. Logout")
+                    op=int(input("choose your option : "))
+                    if op==1:
+                        view_Manager()
+                    elif op==2:
+                        add_Manager()
+                    elif op==3:
+                        updatemanager()
+                    elif op==4:
+                        delete_Manager()
+                    elif op==5:
+                        view_Employees(email)
+                    elif op==6:
+                        add_Employees()
+                    elif op==7:
+                        updateEmployees()
+                    elif op==8:
+                        delete_Employees()
+                    elif op==9:
+                       view_internn()
+                    elif op==10:
+                        add_internn()
+                    elif op==11:
+                        updateinternn()
+                    elif op==12:
+                        delete_internn()
+                    else:
+                        print("choose correct option")
+                else:
+                    print("===========Invalid Credential==============")
+                    break
+                conn.commit()
+        elif op==2:
+            print("============================================")
+            print("         WELCOME TO MANAGERS PORTAL      ")
+            print("============================================")
+            email=input("Enter your emailid   :")
+            password=input("Eter your password : ")
+            cur.execute("select * from Manager")
+            for i in cur:
+                # print(i[2],i[3])
+                if email==i[2] and password==i[3]:
+                    print("===========Login successful===========")
+                    print("1. View Employees\n"
+                          "2. Add Employees\n"
+                          "3. Update Employees\n"
+                          "4. Delete Employees\n"
+                          "5. View Interns\n"
+                          "6. Add Interns\n"
+                          "7. Update Interns\n"
+                          "8. Delete Interns\n"
+                          "9. View managers")
+                    op=int(input("choose your option : "))
+                    match op:
+                        case 1:
+                            view_Employees()
+                        case 2:
+                            add_Employees()
+                        case 3:
+                            updateEmployees()
+                        case 4:
+                            delete_Employees()
+                        case 5:
+                            view_internn()
+                        case 6:
+                            add_internn()
+                        case 7:
+                            updateinternn()
+                        case 8:
+                            delete_internn()
+                        case 9:
+                            view_Manager1(email)
+                        case _:
+                            print("choose correct option")
+                else:
+                    print("================Invalid Credentials===================")
+                    # break
+                conn.commit()
+        elif op==3:
+            print("============================================")
+            print("       WELCOME TO EMPLOYEES PORTAL      ")
+            print("============================================")
+            email=input("Enter your emailid   :")
+            password=input("Enter your password : ")
+            cur.execute("select * from Employees")
+            for i in cur:
+                # print(i[2],i[3])
+                if email==i[2] and password==i[3]:
+                    print("===========Login successful===========")
+                    print("1. View Employees\n"
+                          "2. View Interns\n"
+                          "3. Update Interns\n")
+                    op=int(input("choose your option : "))
+                    match op:
+                        case 1:
+                            view_Employees1(email)
+                        case 2:
+                            view_internn()
+                        case 3:
+                            updateinternn()
+                        case 4:
+                            pass
+                        case _:
+                            ("choose valid option")
+                else:
+                    print("===========Invalid Credentials ============")
+                    break
+            conn.commit()
+        elif op == 4:
+            print("============================================")
+            print("        WELCOME TO INTERN PORTAL")
+            print("============================================")
+
+            email = input("Enter your emailid   : ")
+            password = input("Enter your password : ")
+
+            cur.execute("select * from internn")
+            found = False
+
+            for i in cur:
+                if email == i[2] and password == i[5]:
+                  found = True
+                  print("===========Login successful===========")
+                  print("1. View My Profile\n"
+                  "2. Update Intern Details\n")
+                  choice = int(input("Choose your option : "))
+                  match choice:
+                   case 1:
+                    view_internn1(email)
+                   case 2:
+                    updateinternn()
+                   case _:
+                    print("Choose correct option")
+                else:
+                   print("===========Invalid Credentials ============")
+                   break  
+                conn.commit() 
+    except Exception as e:
+        print(e)  
